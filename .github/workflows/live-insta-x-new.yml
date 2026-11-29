@@ -11,4 +11,4 @@ jobs:
       - name: Download Video from Drive
         run: gdown https://drive.google.com/uc?id=1vbuxX3Z25J_bCWSSzWz9UJ6Cm7A52-V8 -O video.mp4 && ls -lh video.mp4
       - name: Start Insta and X Live
-        run: ffmpeg -re -stream_loop -1 -i video.mp4 -c:v libx264 -preset veryfast -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 50 -c:a aac -b:a 128k -ar 44100 -f flv rtmp://live-upload.instagram.com:1935/rtmp/${{ secrets.INSTAGRAM_STREAM_KEY }} & ffmpeg -re -stream_loop -1 -i video.mp4 -c:v libx264 -preset veryfast -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 50 -c:a aac -b:a 128k -ar 44100 -f flv rtmp://live.pscp.tv:1935/${{ secrets.X_STREAM_KEY }} & wait
+        run: ffmpeg -re -stream_loop -1 -i video.mp4 -c:v libx264 -preset veryfast -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 50 -c:a aac -b:a 128k -ar 44100 -f flv "rtmps://live-upload.instagram.com:443/rtmp/${{ secrets.INSTAGRAM_STREAM_KEY }}" & ffmpeg -re -stream_loop -1 -i video.mp4 -c:v libx264 -preset veryfast -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 50 -c:a aac -b:a 128k -ar 44100 -f flv "rtmps://ingest.pscp.tv:443/${{ secrets.X_STREAM_KEY }}" & wait
