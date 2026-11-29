@@ -1,0 +1,14 @@
+name: Live Insta X New
+on:
+  workflow_dispatch:
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Install tools
+        run: sudo apt update && sudo apt install -y ffmpeg && pip install gdown
+      - name: Download Video from Drive
+        run: gdown https://drive.google.com/uc?id=1vbuxX3Z25J_bCWSSzWz9UJ6Cm7A52-V8 -O video.mp4 && ls -lh video.mp4
+      - name: Start Insta and X Live
+        run: ffmpeg -re -stream_loop -1 -i video.mp4 -c:v libx264 -preset veryfast -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 50 -c:a aac -b:a 128k -ar 44100 -f flv rtmp://live-upload.instagram.com:1935/rtmp/${{ secrets.INSTAGRAM_STREAM_KEY }} & ffmpeg -re -stream_loop -1 -i video.mp4 -c:v libx264 -preset veryfast -maxrate 2500k -bufsize 5000k -pix_fmt yuv420p -g 50 -c:a aac -b:a 128k -ar 44100 -f flv rtmp://live.pscp.tv:1935/${{ secrets.X_STREAM_KEY }} & wait
